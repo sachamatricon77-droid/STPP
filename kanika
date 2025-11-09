@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refaire les choses bien 💞</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffc0cb, #87cefa);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: #333;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      position: relative;
+    }
+
+    #oui {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #oui:hover {
+      background-color: #45a049;
+      transform: scale(1.1);
+    }
+
+    #non {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    #non:hover {
+      background-color: #d32f2f;
+      transform: scale(1.1);
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 1.3em;
+      color: #222;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 2;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    /* Animation des cœurs */
+    .heart {
+      position: absolute;
+      font-size: 1.5em;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Viens, on refait les choses bien ? 💬</h1>
+  <div class="buttons">
+    <button id="oui">Oui 💚</button>
+    <button id="non">Non 💔</button>
+  </div>
+  <div class="message" id="message"></div>
+
+  <script>
+    const btnOui = document.getElementById('oui');
+    const btnNon = document.getElementById('non');
+    const message = document.getElementById('message');
+    const container = document.querySelector('.buttons');
+    const body = document.body;
+
+    // Position initiale du bouton "non"
+    btnNon.style.left = "120px";
+
+    // Message quand on clique sur Oui
+    btnOui.addEventListener('click', () => {
+      message.textContent = "💞 Trop bien, cette fois on fait ça correctement ! 💖";
+      message.classList.add('show');
+      createHearts();
+    });
+
+    // Le bouton "non" fuit la souris — 10x plus vite 🏃‍♂️💨
+    btnNon.addEventListener('mouseover', () => {
+      const maxX = window.innerWidth - btnNon.offsetWidth;
+      const maxY = window.innerHeight - btnNon.offsetHeight;
+
+      // déplacement beaucoup plus fort (10x plus grand)
+      const newX = Math.random() * maxX - maxX / 2;
+      const newY = Math.random() * maxY - maxY / 2;
+
+      btnNon.style.transition = "transform 0.05s ease"; // ultra rapide
+      btnNon.style.transform = `translate(${newX}px, ${newY}px)`;
+    });
+
+    btnNon.addEventListener('click', () => {
+      message.textContent = "😢 Dommage... peut-être une autre fois.";
+      message.classList.add('show');
+    });
+
+    // Création des cœurs qui montent 💕
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.bottom = '-20px';
+        heart.style.animationDuration = 2.5 + Math.random() * 2 + 's';
+        heart.style.fontSize = 1 + Math.random() * 1.5 + 'em';
+        body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
